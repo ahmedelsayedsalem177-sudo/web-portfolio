@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration | Ahmed Elsayed Mohamed Salem</title>
+<meta name="description" content="A registration form built with HTML form controls: text, email, password, file, radio, select, checkbox, textarea and date fields, all validated in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --paper:#0c0b09;
+    --card:#151310;
+    --card-2:#1c1a16;
+    --ink:#f4efe4;
+    --ink-soft:#a29a8b;
+    --line:#332f28;
+    --line-2:#4a443a;
+    --flame:#ff5a1f;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  ::selection{background:var(--flame);color:#100f0d}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;
+    font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .shell{max-width:920px;margin:0 auto;padding:0 26px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+
+  .top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(12,11,9,.9);backdrop-filter:blur(9px)}
+  .top .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;height:54px}
+  .top a{text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .top a:hover{color:var(--flame)}
+  .top .name{color:var(--ink);font-weight:600;font-family:"Bricolage Grotesque",sans-serif;font-size:.95rem;letter-spacing:-.01em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  header.hero{padding:44px 0 0}
+  .eyebrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--ink-soft);margin:0 0 22px}
+  .dot{width:8px;height:8px;background:var(--flame);border-radius:50%;display:inline-block}
+  h1{
+    font-weight:800;font-size:clamp(2.2rem,6.6vw,4.4rem);line-height:.9;
+    letter-spacing:-.045em;margin:0 0 16px;text-transform:uppercase;
+  }
+  h1 span{color:var(--flame);-webkit-text-stroke:0}
+  .lede{max-width:54ch;color:var(--ink-soft);margin:0 0 30px}
+  .lede b{color:var(--ink)}
+
+  form{padding:0 0 90px}
+  .block{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:8px 26px 24px;margin:0 0 18px}
+  .block h2{
+    font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);margin:18px 0 6px;font-weight:600;
+  }
+  .row{display:grid;grid-template-columns:230px 1fr;gap:10px 24px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0}
+  .row > label,.row .rlabel{font-size:.95rem;font-weight:600;letter-spacing:-.01em}
+  .row .hint{grid-column:2;margin:-6px 0 2px;color:var(--ink-soft);font-size:.82rem}
+  input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{
+    width:100%;max-width:420px;background:#0f0e0c;color:var(--ink);
+    border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;
+    font-family:inherit;font-size:.95rem;
+  }
+  input::placeholder{color:#6d6559}
+  input[type=file]{max-width:420px;color:var(--ink-soft);font-size:.88rem}
+  input[type=file]::file-selector-button{
+    font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--card-2);color:var(--ink);border:1px solid var(--line-2);border-radius:8px;padding:8px 12px;margin-right:12px;cursor:pointer;
+  }
+  input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--flame);outline-offset:2px;border-color:var(--flame)}
+  textarea{max-width:100%;min-height:110px;resize:vertical}
+  .choices{display:flex;flex-wrap:wrap;gap:10px 22px}
+  .choices label{display:inline-flex;align-items:center;gap:9px;font-size:.92rem;color:var(--ink);cursor:pointer}
+  input[type=radio],input[type=checkbox]{accent-color:var(--flame);width:17px;height:17px;margin:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  .submit-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+  .btn{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:13px 22px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:.18s}
+  .btn.go{background:var(--flame);border-color:var(--flame);color:#100f0d}
+  .btn.go:hover{background:#ff7c48;border-color:#ff7c48}
+  .btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink-soft)}
+  .btn.ghost:hover{border-color:var(--flame);color:var(--ink)}
+  .terms{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--ink-soft);font-size:.9rem}
+  .req{color:var(--flame);margin-left:3px}
+  footer{border-top:1px solid var(--line);padding:28px 0 42px;background:#070706;color:var(--ink-soft)}
+  footer .shell{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  footer a{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  footer a:hover{color:var(--flame);border-bottom-color:var(--flame)}
+  :focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+  @media (max-width:720px){
+    body{font-size:16px}
+    .shell{padding:0 18px}
+    .row{grid-template-columns:1fr;gap:8px}
+    .row .hint{grid-column:1}
+    .block{padding:8px 18px 20px}
+    .grid2{grid-template-columns:1fr}
+    input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{max-width:100%}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <a class="name" href="../../index.html">Ahmed Elsayed Mohamed Salem</a>
+    <nav><a href="../../index.html#work">&larr; Assignments</a></nav>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <p class="mono eyebrow"><span><span class="dot"></span> Web Design &amp; Development</span><span>Assignment 3</span></p>
+    <h1>Registration<span>.</span></h1>
+    <p class="lede">A form built from the controls the course covered: text and email fields, a password typed twice, a file picker, radio buttons, a drop-down, checkboxes, a text area, and the phone, GPA and date fields. <b>Every required field is checked by the browser before the form is sent.</b></p>
+  </section>
+
+  <form action="thankyou.html" method="get">
+    <div class="block">
+      <h2>Personal data</h2>
+
+      <div class="row">
+        <label for="first">First Name<span class="req">*</span></label>
+        <input id="first" name="first_name" type="text" pattern="[A-Za-z]+([ '-][A-Za-z]+)*" required>
+      </div>
+      <div class="row">
+        <label for="last">Last Name<span class="req">*</span></label>
+        <input id="last" name="last_name" type="text" pattern="[A-Za-z]+([ '-][A-Za-z]+)*" required>
+      </div>
+      <div class="row">
+        <label for="email">Email<span class="req">*</span></label>
+        <input id="email" name="email" type="email" placeholder="example@domain.com" required>
+      </div>
+      <div class="row">
+        <label for="password">Password<span class="req">*</span></label>
+        <input id="password" name="password" type="password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" required>
+      </div>
+      <p class="hint mono" style="letter-spacing:.04em;text-transform:none">At least 8 characters, with a capital letter, a small letter, a number and a symbol.</p>
+      <div class="row">
+        <label for="repeat">Repeat Password<span class="req">*</span></label>
+        <input id="repeat" name="repeat_password" type="password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" required>
+      </div>
+      <div class="row">
+        <label for="picture">Upload Picture</label>
+        <input id="picture" name="user_picture" type="file" accept="image/*">
+      </div>
+      <div class="row">
+        <span class="rlabel" id="gender-label">Gender<span class="req">*</span></span>
+        <div class="choices" role="radiogroup" aria-labelledby="gender-label">
+          <label><input type="radio" name="gender" value="Male" required> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+      </div>
+      <div class="row">
+        <label for="faculty">Faculty<span class="req">*</span></label>
+        <select id="faculty" name="faculty" required>
+          <option value="Computer Science">Computer Science</option>
+          <option>Engineering</option>
+          <option>Commerce</option>
+          <option>Science</option>
+          <option>Arts</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="phone">Phone Number<span class="req">*</span></label>
+        <input id="phone" name="phone" type="tel" pattern="01[0125][0-9]{8}" title="Enter an 11-digit Egyptian mobile number starting with 010, 011, 012 or 015." required>
+      </div>
+      <p class="hint">11 digits, starting with 010, 011, 012 or 015.</p>
+      <div class="row">
+        <label for="gpa">GPA<span class="req">*</span></label>
+        <input id="gpa" name="gpa" type="number" min="0" max="4" step="0.1" required>
+      </div>
+      <div class="row">
+        <label for="dob">Date of Birth</label>
+        <input id="dob" name="date_of_birth" type="date">
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Interests</h2>
+      <div class="row">
+        <span class="rlabel">Pick any</span>
+        <div class="choices grid2" style="max-width:520px">
+          <label><input type="checkbox" name="interests" value="Programming"> Programming</label>
+          <label><input type="checkbox" name="interests" value="Drawing"> Drawing</label>
+          <label><input type="checkbox" name="interests" value="Reading"> Reading</label>
+          <label><input type="checkbox" name="interests" value="Playing Football"> Playing Football</label>
+          <label><input type="checkbox" name="interests" value="Swimming"> Swimming</label>
+          <label><input type="checkbox" name="interests" value="Music"> Music</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>About you</h2>
+      <div class="row" style="border-top:0">
+        <label for="about">A few lines</label>
+        <textarea id="about" name="about" rows="4" placeholder="Write a short paragraph about yourself."></textarea>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button class="btn go" type="submit">Ok</button>
+      <button class="btn ghost" type="reset">Cancel</button>
+    </div>
+
+    <label class="terms"><input type="checkbox" name="terms" required> I agree to the terms and conditions of this form.</label>
+  </form>
+</main>
+
+<footer>
+  <div class="shell">
+    <span class="mono">Ahmed Elsayed Mohamed Salem</span>
+    <a href="../../index.html">Back to the assignments</a>
+  </div>
+</footer>
+</body>
+</html>
