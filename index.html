@@ -64,7 +64,7 @@
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
   .stats div{padding:22px 18px 24px;border-right:1px solid var(--line)}
   .stats div:last-child{border-right:0}
   .stats dt{font-family:"JetBrains Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
@@ -167,14 +167,13 @@
       <p class="standfirst">I'm <b>Ahmed Elsayed Mohamed Salem</b>, a second-year Software Engineering student at Suez Canal University. This is the work I've handed in for Web Design &amp; Development: every assignment opens as a live page, and every card links to its own files on GitHub.</p>
     </div>
     <div class="marquee" aria-hidden="true"><div>
-      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive layout</span><span>Semantic markup</span><span>GitHub Pages</span>
-      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive layout</span><span>Semantic markup</span><span>GitHub Pages</span>
+      <span>HTML</span><span>Tables</span><span>Lists</span><span>Links and anchors</span><span>Page structure</span><span>GitHub Pages</span>
+      <span>HTML</span><span>Tables</span><span>Lists</span><span>Links and anchors</span><span>Page structure</span><span>GitHub Pages</span>
     </div></div>
     <div class="shell">
       <dl class="stats">
-        <div><dt>Submissions</dt><dd id="count">5</dd></div>
+        <div><dt>Submissions</dt><dd id="count">02</dd></div>
         <div><dt>Course</dt><dd class="small">Web Design &amp; Development</dd></div>
-        <div><dt>Group project</dt><dd class="small">GYM-FITNESS</dd></div>
         <div><dt>Hosted</dt><dd class="small">GitHub Pages</dd></div>
       </dl>
     </div>
@@ -182,90 +181,12 @@
   <section class="sec" id="work">
     <div class="shell">
       <div class="sec-head">
-        <h2>Assignments <span>(08)</span></h2>
-        <div class="filters" role="group" aria-label="Filter assignments">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="chip" type="button" data-filter="gym" aria-pressed="false">Group project</button>
-          <button class="chip" type="button" data-filter="lab" aria-pressed="false">Lab exercises</button>
-          <button class="chip" type="button" data-filter="first" aria-pressed="false">Assignments 1-3</button>
-        </div>
+        <h2>Assignments <span>(02)</span></h2>
       </div>
       <div class="grid" id="grid">
 
-        <article class="card reveal" data-group="gym">
+        <article class="card reveal" data-group="first">
           <span class="idx" aria-hidden="true">01</span>
-          <div class="tagrow"><span class="pill">Group project</span><span class="pill live">Submitted</span></div>
-          <h3>GYM-FITNESS: the About page</h3>
-          <p>A six-page gym website built by a team for the course. My part is the About page: its markup, its own stylesheet, and the small script behind the mobile menu and the scroll-in animation.</p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li></ul>
-          <div class="foot">
-            <a class="go" href="assignments/gym-fitness/about.html">Open page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-            <a class="src" href="https://github.com/ahmedelsayedsalem177-sudo/web-portfolio/tree/main/assignments/gym-fitness" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg> Files on GitHub</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-group="lab">
-          <span class="idx" aria-hidden="true">02</span>
-          <div class="tagrow"><span class="pill">Lab exercise</span><span class="pill live">Submitted</span></div>
-          <h3>Weekly Timetable</h3>
-          <p>A class schedule built as a table: a caption, header cells scoped to their column or row, and merged cells for a lab block that runs two periods and a day off that spans the week.</p>
-          <ul class="tags"><li>HTML</li><li>Tables</li><li>Accessibility</li></ul>
-          <div class="foot">
-            <a class="go" href="assignments/labs/timetable.html">Open page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-            <a class="src" href="https://github.com/ahmedelsayedsalem177-sudo/web-portfolio/blob/main/assignments/labs/timetable.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg> Files on GitHub</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-group="lab">
-          <span class="idx" aria-hidden="true">03</span>
-          <div class="tagrow"><span class="pill">Lab exercise</span><span class="pill live">Submitted</span></div>
-          <h3>Lecture Notes</h3>
-          <p>A page of structured text: headings nested in order, paragraphs, strong and emphasis, and a rule that separates the two halves of the notes.</p>
-          <ul class="tags"><li>HTML</li><li>Semantic markup</li></ul>
-          <div class="foot">
-            <a class="go" href="assignments/labs/notes.html">Open page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-            <a class="src" href="https://github.com/ahmedelsayedsalem177-sudo/web-portfolio/blob/main/assignments/labs/notes.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg> Files on GitHub</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-group="lab">
-          <span class="idx" aria-hidden="true">04</span>
-          <div class="tagrow"><span class="pill">Lab exercise</span><span class="pill live">Submitted</span></div>
-          <h3>Contact Card</h3>
-          <p>A contact block inside an address element, with a phone link, an email link that arrives with a subject and body already written, and an outside link that opens in a new tab.</p>
-          <ul class="tags"><li>HTML</li><li>Links</li></ul>
-          <div class="foot">
-            <a class="go" href="assignments/labs/contact-card.html">Open page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-            <a class="src" href="https://github.com/ahmedelsayedsalem177-sudo/web-portfolio/blob/main/assignments/labs/contact-card.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg> Files on GitHub</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-group="lab">
-          <span class="idx" aria-hidden="true">05</span>
-          <div class="tagrow"><span class="pill">Lab exercise</span><span class="pill live">Submitted</span></div>
-          <h3>Table of Contents</h3>
-          <p>A contents list that JavaScript builds from the page's own headings, giving each section an id and linking every entry to it, so the list never falls out of step with the text.</p>
-          <ul class="tags"><li>HTML</li><li>JavaScript</li><li>DOM</li></ul>
-          <div class="foot">
-            <a class="go" href="assignments/labs/toc.html">Open page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-            <a class="src" href="https://github.com/ahmedelsayedsalem177-sudo/web-portfolio/blob/main/assignments/labs/toc.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg> Files on GitHub</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-group="first">
-          <span class="idx" aria-hidden="true">06</span>
-          <div class="tagrow"><span class="pill">Assignment 1</span></div>
-          <h3>My first website</h3>
-          <p>The first page I ever wrote: a red italic heading, a bold line above a block of Lorem Ipsum, and a task list that nests an ordered list inside an unordered one before a link out to a second page.</p>
-          <ul class="tags"><li>HTML</li><li>Lists</li><li>Links</li></ul>
-          <div class="foot">
-            <a class="go" href="assignments/assignment-1/index.html">Open page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
-            <a class="src" href="https://github.com/ahmedelsayedsalem177-sudo/web-portfolio/tree/main/assignments/assignment-1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg> Files on GitHub</a>
-          </div>
-        </article>
-
-        <article class="card reveal" data-group="first">
-          <span class="idx" aria-hidden="true">07</span>
           <div class="tagrow"><span class="pill">Assignment 2</span></div>
           <h3>A tidier second version</h3>
           <p>The same page written again: font tags in place of inline styles, a Google logo that opens in a new tab, and a link to a second page whose anchor skips a long spacer down to its end.</p>
@@ -277,7 +198,7 @@
         </article>
 
         <article class="card reveal" data-group="first">
-          <span class="idx" aria-hidden="true">08</span>
+          <span class="idx" aria-hidden="true">02</span>
           <div class="tagrow"><span class="pill">Assignment 3</span></div>
           <h3>Table with merged cells</h3>
           <p>A table exercise: a name header spanning two columns, an address header spanning two rows, a green row across the full width, and a cell that spans across and down at once.</p>
@@ -289,7 +210,7 @@
         </article>
 
         <article class="card slot reveal" data-group="slot">
-          <span class="idx" aria-hidden="true">09</span>
+          <span class="idx" aria-hidden="true">03</span>
           <div class="tagrow"><span class="pill">Slot</span></div>
           <h3>Next assignment</h3>
           <p>Reserved for the next submission. Nothing is uploaded here yet.</p>
