@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture Table of Contents</title>
+</head>
+<body>
+  <h1>Web Development Guide</h1>
+
+  <nav aria-label="Table of Contents">
+    <h2>Table of Contents</h2>
+    <ol id="toc"></ol>
+  </nav>
+
+  <main>
+    <h2>Introduction</h2>
+    <p>Learn the fundamentals of web development.</p>
+
+    <h2>HTML Basics</h2>
+    <p>HTML provides structure for webpages.</p>
+
+    <h2>CSS Styling</h2>
+    <p>CSS controls the appearance of webpages.</p>
+
+    <h2>JavaScript</h2>
+    <p>JavaScript adds interactive behavior.</p>
+
+    <h2>Accessibility</h2>
+    <p>Accessible websites can be used by a wider range of people.</p>
+
+    <h2>Conclusion</h2>
+    <p>Combine HTML, CSS, and JavaScript to build webpages.</p>
+  </main>
+
+  <script>
+    const toc = document.getElementById("toc");
+    const headings = document.querySelectorAll("main h2");
+
+    headings.forEach((heading, index) => {
+      if (!heading.id) {
+        heading.id = "section-" + (index + 1);
+      }
+
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+
+      link.href = "#" + heading.id;
+      link.textContent = heading.textContent;
+
+      item.appendChild(link);
+      toc.appendChild(item);
+    });
+  </script>
+</body>
+</html>
